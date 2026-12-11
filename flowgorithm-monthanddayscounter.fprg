@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="flowgorithm-monthanddayscounter"/>
+        <attribute name="authors" value="Yakubov-Doniyorbek"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-11 05:45:43 "/>
+        <attribute name="created" value="WWFrdWJvdi1Eb25peW9yYmVrO1BDLTAyOzIwMjYtMTItMTE7IjA1OjE1OjQyICI7MzMwNQ=="/>
+        <attribute name="edited" value="WWFrdWJvdi1Eb25peW9yYmVrO1BDLTAyOzIwMjYtMTItMTE7IjA1OjMwOjE1ICI7MjtZYWt1Ym92LURvbml5b3JiZWs7UEMtMDI7MjAyNi0xMi0xMTsiMDQ6MzI6NDcgIjs2Nzc4"/>
+        <attribute name="edited" value="WWFrdWJvdi1Eb25peW9yYmVrO1BDLTAyOzIwMjYtMTItMTE7IjA1OjQ1OjQzICI7MTszNDE3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="month" type="Integer" array="False" size=""/>
+            <declare name="year" type="Integer" array="False" size=""/>
+            <declare name="days" type="Integer" array="False" size=""/>
+            <output expression="&quot;&#1050;&#1072;&#1082;&#1086;&#1081; &#1089;&#1077;&#1081;&#1095;&#1072;&#1089; &#1075;&#1086;&#1076;?&quot;" newline="True"/>
+            <input variable="year"/>
+            <output expression="&quot;&#1050;&#1072;&#1082;&#1086;&#1081; &#1089;&#1077;&#1081;&#1095;&#1072;&#1089; &#1084;&#1077;&#1089;&#1103;&#1094;?&quot;" newline="True"/>
+            <input variable="month"/>
+            <if expression="month == 4 or month == 6 or month == 9 or month == 11">
+                <then>
+                    <output expression="&quot;31 &#1076;&#1077;&#1085;&#1100;&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;30 &#1076;&#1085;&#1077;&#1081;&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
