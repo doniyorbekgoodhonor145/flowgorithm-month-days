@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="monthanddayscounter-loop" />
+        <attribute name="authors" value="student" />
+        <attribute name="about" value="" />
+        <attribute name="saved" value="2026-12-13 08:45:00 PM" />
+        <attribute name="created" value="c3R1ZGVudDtERVNLVE9QO0AyMDI2LTEyLTEzOzA4OjQ1OjAwIFBNOzE=" />
+        <attribute name="edited" value="c3R1ZGVudDtERVNLVE9QO0AyMDI2LTEyLTEzOzA4OjQ1OjAwIFBNOzE=" />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="month" type="Integer" array="False" size="" />
+            <declare name="year" type="Integer" array="False" size="" />
+            <declare name="days" type="Integer" array="False" size="" />
+            <declare name="leap" type="Boolean" array="False" size="" />
+            <declare name="checked" type="Integer" array="False" size="" />
+            <assign variable="checked" expression="0" />
+            <input variable="year" />
+            <while expression="year != 0">
+                <if expression="year &lt; 0">
+                    <then>
+                        <output expression="&quot;Неверный год&quot;" newline="True" />
+                    </then>
+                    <else>
+                        <input variable="month" />
+                        <if expression="month &lt; 1 or month &gt; 12">
+                            <then>
+                                <output expression="&quot;Неверный месяц&quot;" newline="True" />
+                            </then>
+                            <else>
+                                <assign variable="leap" expression="(year % 4 == 0 and year % 100 != 0) or year % 400 == 0" />
+                                <if expression="month == 2">
+                                    <then>
+                                        <if expression="leap">
+                                            <then>
+                                                <assign variable="days" expression="29" />
+                                            </then>
+                                            <else>
+                                                <assign variable="days" expression="28" />
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="month == 4 or month == 6 or month == 9 or month == 11">
+                                            <then>
+                                                <assign variable="days" expression="30" />
+                                            </then>
+                                            <else>
+                                                <assign variable="days" expression="31" />
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                                <output expression="&quot;Дней: &quot; &amp; days" newline="True" />
+                                <if expression="leap">
+                                    <then>
+                                        <output expression="&quot;Високосный&quot;" newline="True" />
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;Не високосный&quot;" newline="True" />
+                                    </else>
+                                </if>
+                                <assign variable="checked" expression="checked + 1" />
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <input variable="year" />
+            </while>
+            <output expression="&quot;Проверено: &quot; &amp; checked" newline="True" />
+        </body>
+    </function>
+</flowgorithm>
