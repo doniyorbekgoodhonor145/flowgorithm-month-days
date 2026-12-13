@@ -1,13 +1,12 @@
 <?xml version="1.0"?>
-<flowgorithm fileversion="4.2">
+<flowgorithm fileversion="3.0">
     <attributes>
-        <attribute name="name" value="flowgorithm-monthanddayscounter"/>
-        <attribute name="authors" value="Yakubov-Doniyorbek"/>
+        <attribute name="name" value="monthanddayscounter"/>
+        <attribute name="authors" value="student"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-11 05:45:43 "/>
-        <attribute name="created" value="WWFrdWJvdi1Eb25peW9yYmVrO1BDLTAyOzIwMjYtMTItMTE7IjA1OjE1OjQyICI7MzMwNQ=="/>
-        <attribute name="edited" value="WWFrdWJvdi1Eb25peW9yYmVrO1BDLTAyOzIwMjYtMTItMTE7IjA1OjMwOjE1ICI7MjtZYWt1Ym92LURvbml5b3JiZWs7UEMtMDI7MjAyNi0xMi0xMTsiMDQ6MzI6NDcgIjs2Nzc4"/>
-        <attribute name="edited" value="WWFrdWJvdi1Eb25peW9yYmVrO1BDLTAyOzIwMjYtMTItMTE7IjA1OjQ1OjQzICI7MTszNDE3"/>
+        <attribute name="saved" value="2026-12-13 08:30:00 PM"/>
+        <attribute name="created" value="c3R1ZGVudDtERVNLVE9QO0AyMDI2LTEyLTEzOzA4OjMwOjAwIFBNOzE="/>
+        <attribute name="edited" value="c3R1ZGVudDtERVNLVE9QO0AyMDI2LTEyLTEzOzA4OjMwOjAwIFBNOzE="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -15,16 +14,55 @@
             <declare name="month" type="Integer" array="False" size=""/>
             <declare name="year" type="Integer" array="False" size=""/>
             <declare name="days" type="Integer" array="False" size=""/>
-            <output expression="&quot;&#1050;&#1072;&#1082;&#1086;&#1081; &#1089;&#1077;&#1081;&#1095;&#1072;&#1089; &#1075;&#1086;&#1076;?&quot;" newline="True"/>
+            <declare name="leap" type="Boolean" array="False" size=""/>
+            <output expression="&quot;Какой сейчас год?&quot;" newline="True"/>
             <input variable="year"/>
-            <output expression="&quot;&#1050;&#1072;&#1082;&#1086;&#1081; &#1089;&#1077;&#1081;&#1095;&#1072;&#1089; &#1084;&#1077;&#1089;&#1103;&#1094;?&quot;" newline="True"/>
-            <input variable="month"/>
-            <if expression="month == 4 or month == 6 or month == 9 or month == 11">
+            <if expression="year &lt; 0">
                 <then>
-                    <output expression="&quot;31 &#1076;&#1077;&#1085;&#1100;&quot;" newline="True"/>
+                    <output expression="&quot;Неверный год&quot;" newline="True"/>
                 </then>
                 <else>
-                    <output expression="&quot;30 &#1076;&#1085;&#1077;&#1081;&quot;" newline="True"/>
+                    <output expression="&quot;Какой сейчас месяц?&quot;" newline="True"/>
+                    <input variable="month"/>
+                    <if expression="month &lt; 1 or month &gt; 12">
+                        <then>
+                            <output expression="&quot;Неверный месяц&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <assign variable="leap" expression="(year % 4 == 0 and year % 100 != 0) or year % 400 == 0"/>
+                            <if expression="month == 2">
+                                <then>
+                                    <if expression="leap">
+                                        <then>
+                                            <assign variable="days" expression="29"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="days" expression="28"/>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <if expression="month == 4 or month == 6 or month == 9 or month == 11">
+                                        <then>
+                                            <assign variable="days" expression="30"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="days" expression="31"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                            <output expression="&quot;Дней: &quot; &amp; days" newline="True"/>
+                            <if expression="leap">
+                                <then>
+                                    <output expression="&quot;Високосный&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Не високосный&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
                 </else>
             </if>
         </body>
